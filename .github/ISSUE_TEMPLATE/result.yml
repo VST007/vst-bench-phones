@@ -1,0 +1,30 @@
+name: Send a VST Bench result
+description: Opened by the app, with everything already filled in.
+title: "Result: "
+labels: ["result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Everyone can see your result and your GitHub name.
+        VST checks every result and decides what gets into the app. Not every phone is added.
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Filled in by the app. Please don't change it. If it's empty, open a result in VST Bench and tap "Send my result".
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: note
+    attributes:
+      label: Anything else?
+      description: Optional. For example, whether the phone had a case or a cooler on.
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you submit
+      options:
+        - label: I didn't change the numbers, and I know that this is public.
+          required: true
