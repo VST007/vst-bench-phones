@@ -2,13 +2,5 @@
   "format": 1,
   "cpu_mark": "S25 Ultra, version 2",
   "gpu_mark": "S25 Ultra",
-  "phones": [
-    {
-      "name": "Test phone", "maker": "example", "model": "TEST-1",
-      "normal": {
-        "one": {"best": 500, "low": 490, "people": 2}
-      },
-      "high": {}
-    }
-  ]
+  "phones": []
 }
