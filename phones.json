@@ -28,6 +28,14 @@
         "one": {"best": 1044, "low": 1044, "people": 1, "core": 98, "ghz": [4.5, 4.6]},
         "all": {"best": 969, "low": 969, "people": 1}
       }
+    },
+    {
+      "name": "Motorola Signature", "maker": "motorola", "model": "motorola signature",
+      "normal": {
+        "one": {"best": 550, "low": 550, "people": 1, "core": 59, "ghz": [2.2, 3.8]},
+        "all": {"best": 865, "low": 865, "people": 1},
+        "gpu": {"best": 728, "low": 728, "people": 1}
+      }
     }
   ]
 }
