@@ -40,6 +40,13 @@
         "one": {"best": 704, "low": 704, "people": 1, "core": 75, "ghz": [2.8, 3.8]},
         "all": {"best": 804, "low": 804, "people": 1}
       }
+    },
+    {
+      "name": "Motorola Signature 27", "maker": "motorola", "model": "motorola signature 27",
+      "normal": {
+        "one": {"best": 603, "low": 603, "people": 1, "core": 48, "ghz": [2.4, 5.0]},
+        "all": {"best": 1077, "low": 1077, "people": 1}
+      }
     }
   ]
 }
