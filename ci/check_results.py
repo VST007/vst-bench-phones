@@ -153,70 +153,70 @@ def check(r, everything, community, vst, cpu_version, sent):
     heat = test in ("cpu_heat", "gpu_heat")
 
     # 1. The check code
-    if r["code"].startswith("OK"): good.append("the numbers are as the app wrote them")
-    elif r["code"].startswith("CHANGED"): closer.append("The check code doesn't fit, so a line may have been changed after the app wrote it.")
-    else: closer.append("I couldn't find a complete result from the app here.")
-    if r["blocks"] > 1: closer.append("There is more than one result in here. I only looked at the first one. Please send each result on its own.")
+    if r["code"].startswith("OK"): good.append("check code")
+    elif r["code"].startswith("CHANGED"): closer.append("The check code doesn't fit: a line may have been changed.")
+    else: closer.append("No complete result from the app found.")
+    if r["blocks"] > 1: closer.append("More than one result in here, only the first was checked.")
     if r["odd"]: closer.append("Some lines don't look the way the app writes them.")
 
     # 2. Numbers that fit
-    if r["phone"] and not test: closer.append("This isn't one of the tests that can be sent (CPU, GPU, or a heat test of the full 20 minutes).")
+    if r["phone"] and not test: closer.append("Not a test that counts (CPU, GPU, or a full 20-minute heat test).")
     elif test and not scores: closer.append("The scores are missing or can't be read.")
     fits = True
     if test == "gpu" and scores and abs(scores["gpu"] - float(v["Frames per second"][0]) * GPU_MARK) > 0.05 * GPU_MARK + 1:
         fits = False
-        closer.append("The GPU score and the frames per second don't fit together.")
+        closer.append("GPU score and frames per second don't fit together.")
     if heat and scores:
         keeps = int(v["After 20 minutes"][1])
         if scores["after"] > scores["peak"] or not scores["peak"] or abs(keeps - 100 * scores["after"] / scores["peak"]) > 1:
             fits = False
-            closer.append("The peak score, the end score and \"keeps\" don't fit together.")
-    if fits and scores and test != "cpu": good.append("the scores fit together")
+            closer.append("Peak, end score and \"keeps\" don't fit together.")
+    if fits and scores and test != "cpu": good.append("scores fit together")
     if test in ("cpu", "cpu_heat") and "App" in v and v["App"][0] != cpu_version:
-        closer.append("It's from another version of the CPU test, so it can't be compared with the list.")
+        closer.append("From another version of the CPU test, can't be compared.")
 
     # 3. How it started
     start = float(v["Battery at the start"][0]) if "Battery at the start" in v else None
     calm = True
-    if r["phone"] and not r["mode"]: closer.append("The power mode isn't known.")
-    if r["mode"] == "light": info.append("Tested in Light mode: shown in the app, but not ranked.")
+    if r["phone"] and not r["mode"]: closer.append("Power mode not known.")
+    if r["mode"] == "light": info.append("Light mode: shown, not ranked.")
     if v.get("Battery saver", ("Off",))[0] != "Off":
         calm = False
-        closer.append("Battery saver was on, and that slows a phone down." if v["Battery saver"][0] == "On" else "It isn't known whether battery saver was off.")
+        closer.append("Battery saver was on, which slows a phone down." if v["Battery saver"][0] == "On" else "Battery saver not known.")
     if start is not None and start >= WARM:
         calm = False
-        closer.append(f"The phone started warm (battery at {start:.1f} °C). A cool phone, under {WARM:.0f} °C, can score higher.")
+        closer.append(f"Started warm, battery at {start:.1f} °C. It may score higher when cool.")
     if start is not None and start < CHILLED:
         calm = False
-        closer.append(f"The battery was very cold at the start ({start:.1f} °C).")
-    if "Battery at the start" in v and v["Battery at the start"][1]: info.append("The phone was charging at the start, and that warms it.")
+        closer.append(f"Battery very cold at the start ({start:.1f} °C).")
+    if "Battery at the start" in v and v["Battery at the start"][1]: info.append("Was charging at the start, which warms it.")
     if "Heat warning from phone" in v and v["Heat warning from phone"][0] != "None given":
         _, minute, second = v["Heat warning from phone"]
         if minute is None:
             calm = False
-            closer.append("The phone already gave a heat warning at the start.")
+            closer.append("Heat warning already at the start, so the phone was warm inside.")
         elif not heat or int(minute) * 60 + int(second) < EARLY:
             calm = False
-            closer.append(f"The phone gave a heat warning early, at {int(minute)}:{second}.")
-    if r["mode"] and calm and start is not None: good.append("the phone started cool")
+            closer.append(f"Early heat warning, at {int(minute)}:{second}.")
+    if r["mode"] and calm and start is not None: good.append("cool start")
 
     # 4. Held back
     core = v.get("Core speed, one core", (None,))[0]
     if core and int(core) < HELD_BACK:
-        closer.append(f"Held back: the fastest core reached only {int(core)}% of its top speed in the one-core test. " +
-                      ("Light mode can do that, so a run in the normal mode may score higher." if r["mode"] == "light" else "This phone can probably do more."))
+        closer.append(f"Held back: the core reached only {int(core)}% of its top speed. " +
+                      ("Light mode can do that." if r["mode"] == "light" else "It can probably do more."))
 
     # 5. Heat tests
     if heat:
         case, place = (v.get(n, ("Not known",))[0] for n in ("Case", "Place"))
-        if case == "On": info.append("Tested with a case on: shown in a later version, not ranked. A case holds heat in.")
-        elif case != "Off": closer.append("It isn't known whether a case was on.")
-        if place != "On a table": closer.append("Heat tests only count on a table." if place != "Not known" else "It isn't known where the phone was.")
+        if case == "On": info.append("Case on: shown in a later version, not ranked.")
+        elif case != "Off": closer.append("Case on or off not known.")
+        if place != "On a table": closer.append("Not on a table, so it doesn't count." if place != "Not known" else "Place not known.")
         if start is not None and "Battery at the end" in v:
             rise = float(v["Battery at the end"][0]) - start
-            if rise < 0: closer.append(f"The battery was colder at the end ({start:.1f} → {start + rise:.1f} °C). That normally only happens with a freezer or a cooler.")
-            elif rise < HARDLY: info.append(f"The battery hardly got warmer ({start:.1f} → {start + rise:.1f} °C), which is unusual for 20 minutes.")
-    if r["note"]: closer.append("There is a note with this result, and VST will read it.")
+            if rise < 0: closer.append(f"Battery colder at the end ({start:.1f} → {start + rise:.1f} °C): maybe a freezer or a cooler.")
+            elif rise < HARDLY: info.append(f"Battery hardly got warmer ({start:.1f} → {start + rise:.1f} °C).")
+    if r["note"]: closer.append("There is a note from the sender.")
 
     # 6. New phone, or a second result?
     if scores and r["mode"]:
@@ -225,30 +225,32 @@ def check(r, everything, community, vst, cpu_version, sent):
                  and x["test"] == test and x["mode"] == r["mode"] and same_model(model(x["phone"]), model(r["phone"]))
                  and (not heat or ranked_place(x) == ranked_place(r))]
         copies = [x for x in valid if x["check"] == r["check"]]
-        if copies: closer.append(f"The same result is also in {refs(copies)}.")
+        if copies: closer.append(f"Same result as {refs(copies)}.")
         own = [x for x in valid if x in mine and x not in copies]
-        if own: info.append(f"The same person also sent this test in {refs(own)}. That counts as one person.")
+        if own: info.append(f"Same person as {refs(own)}, counts as one.")
         words = {"one": "one core", "all": "all cores", "gpu": "GPU", "peak": "peak", "after": "end score"}
         rest = [x for x in valid if x not in mine and x not in copies]
         for x in rest:
             near = [k for k in scores if sent.similar(scores[k], x["scores"][k])]
-            text = "about the same (at most 5% apart)" if len(near) == len(scores) else "more than 5% apart" if not near else \
-                f"about the same in {' and '.join(words[k] for k in near)}, but more than 5% apart in {' and '.join(words[k] for k in scores if k not in near)}"
-            if can_tell(mine, same_person(x, everything)): info.append(f"A second person: compared with #{x['number']}, the scores are {text}.")
-            else: closer.append(f"Compared with #{x['number']}, the scores are {text}. I can't tell whether that was another person.")
-        if any(p["name"].lower() == r["phone"].split(" (")[0].lower() for p in vst): info.append("VST tested this phone too.")
+            text = "at most 5% apart" if len(near) == len(scores) else "more than 5% apart" if not near else \
+                f"at most 5% apart in {' and '.join(words[k] for k in near)}, but more in {' and '.join(words[k] for k in scores if k not in near)}"
+            if can_tell(mine, same_person(x, everything)): info.append(f"Second person, compared with #{x['number']}: {text}.")
+            else: closer.append(f"Compared with #{x['number']}: {text}. Can't tell if it's another person.")
+        if any(p["name"].lower() == r["phone"].split(" (")[0].lower() for p in vst): info.append("Also tested by VST.")
         listed = [p for p in community if same_model(p["model"].lower(), model(r["phone"]))]
-        if not rest: info.append("This phone is in the app already. No second person has sent this test in this mode yet." if listed else "A new phone for the list of phones from the community.")
+        if not rest: info.append("Phone is in the app, no second person for this test yet." if listed else "New phone, nice!")
 
     # 7. Near the top of the list
     if scores and r["mode"]:
         pairs = [(test, k) if heat else (k, "best") for k in scores]
         best = [k for k, (kind, field) in zip(scores, pairs) if scores[k] >= NEAR_TOP * top(vst + community, r["mode"], kind, field) > 0]
-        if best: closer.append("This is close to the best score in the list, or better. Great, and that's why VST looks twice.")
+        if best: closer.append("Great score, close to the best in the list or better. Worth a second look.")
 
-    lines = [FIRST, "", "Thanks for sending your result! A small program did the first checks.", ""]
-    if good: lines.append("- ✅ " + (", ".join(good[:-1]) + " and " + good[-1] if len(good) > 1 else good[0]).capitalize() + ".")
-    lines += ["- 👀 " + x for x in closer] + ["- ℹ️ " + x for x in info] + ["", LAST]
+    lines = [FIRST, ""]
+    if good: lines.append(f"- ✅ Fine: {', '.join(good)}")
+    lines += ["- 👀 " + x for x in closer]
+    if info: lines.append("- ℹ️ " + " ".join(info))
+    lines += ["", LAST]
     return (CLOSER if closer else FINE), "\n".join(lines)
 
 

@@ -35,42 +35,42 @@ def expect(label, words, *issues, **more):
 
 
 FINE, CLOSER = c.FINE, c.CLOSER
-for rows in (CPU, GPU, HEAT): expect(FINE, "A new phone", issue(1, rows))
+for rows in (CPU, GPU, HEAT): expect(FINE, "New phone", issue(1, rows))
 expect(CLOSER, "check code doesn't fit", issue(1, CPU, change=("500", "900")))
-expect(CLOSER, "couldn't find", {"number": 1, "body": None, "user": {"login": "x"}, "labels": []})
+expect(CLOSER, "No complete result", {"number": 1, "body": None, "user": {"login": "x"}, "labels": []})
 expect(CLOSER, "don't fit together", issue(1, GPU | {"Score": "760"}))
 expect(CLOSER, "don't fit together", issue(1, HEAT | {"After 20 minutes": "490, keeps 80%"}))
-expect(CLOSER, "power mode isn't known", issue(1, CPU | {"Power mode": ""}))
+expect(CLOSER, "Power mode not known", issue(1, CPU | {"Power mode": ""}))
 expect(CLOSER, "Battery saver was on", issue(1, CPU | {"Battery saver": "On"}))
-expect(CLOSER, "started warm", issue(1, CPU | {"Battery at the start": "80%, 33.0 °C"}))
+expect(CLOSER, "Started warm", issue(1, CPU | {"Battery at the start": "80%, 33.0 °C"}))
 expect(CLOSER, "at the start", issue(1, CPU | {"Heat warning from phone": "Light"}))
-expect(CLOSER, "early, at 1:10", issue(1, HEAT | {"Heat warning from phone": "Light at 1:10"}))
+expect(CLOSER, "Early heat warning, at 1:10", issue(1, HEAT | {"Heat warning from phone": "Light at 1:10"}))
 expect(CLOSER, "only 79%", issue(1, CPU | {"Core speed, one core": "2.8 of 3.6 GHz (79%)"}))
-expect(FINE, "A new phone", issue(1, CPU | {"Core speed, one core": "2.9 of 3.6 GHz (80%)"}))
-expect(FINE, "A new phone", issue(1, CPU | {"Core speed, one core": "Hidden by this phone"}))
+expect(FINE, "New phone", issue(1, CPU | {"Core speed, one core": "2.9 of 3.6 GHz (80%)"}))
+expect(FINE, "New phone", issue(1, CPU | {"Core speed, one core": "Hidden by this phone"}))
 expect(FINE, "later version, not ranked", issue(1, HEAT | {"Case": "On"}))
-expect(CLOSER, "only count on a table", issue(1, HEAT | {"Place": "In the hand"}))
-expect(CLOSER, "can be sent", issue(1, HEAT | {"Test": "GPU heat test, 5 minutes"}))
+expect(CLOSER, "Not on a table", issue(1, HEAT | {"Place": "In the hand"}))
+expect(CLOSER, "Not a test that counts", issue(1, HEAT | {"Test": "GPU heat test, 5 minutes"}))
 expect(CLOSER, "freezer", issue(1, HEAT | {"Battery at the end": "12.0 °C"}))
 expect(FINE, "hardly got warmer", issue(1, HEAT | {"Battery at the end": "26.0 °C"}))
-expect(CLOSER, "best score", issue(1, CPU | {"One core": "1,100"}))
+expect(CLOSER, "close to the best", issue(1, CPU | {"One core": "1,100"}))
 expect(CLOSER, "a note", issue(1, CPU, extra="\n### Anything else?\n\nIt had a cooler on\n"))
 expect(CLOSER, "another version", issue(1, CPU | {"App": "VST Bench 0.9.8, CPU test version 1"}))
-expect(FINE, "VST tested this phone", issue(1, CPU | {"Phone": "Samsung S25 Ultra (SM-S938B)"}))
+expect(FINE, "Also tested by VST", issue(1, CPU | {"Phone": "Samsung S25 Ultra (SM-S938B)"}))
 
 # People
 other = CPU | {"App number": "BBBB-3333"}
-expect(FINE, "A second person: compared with #1, the scores are about the same", issue(1, CPU), issue(2, other | {"One core": "525"}))
-expect(FINE, "but more than 5% apart in one core", issue(1, CPU), issue(2, other | {"One core": "526"}))
-expect(FINE, "counts as one person", issue(1, CPU), issue(2, CPU | {"One core": "505"}))
-expect(FINE, "A new phone", issue(1, CPU), issue(2, other | {"Power mode": "Light"}))
-expect(CLOSER, "same result is also in #1", issue(1, CPU), issue(2, CPU))
+expect(FINE, "Second person, compared with #1: at most 5% apart", issue(1, CPU), issue(2, other | {"One core": "525"}))
+expect(FINE, "but more in one core", issue(1, CPU), issue(2, other | {"One core": "526"}))
+expect(FINE, "counts as one", issue(1, CPU), issue(2, CPU | {"One core": "505"}))
+expect(FINE, "New phone", issue(1, CPU), issue(2, other | {"Power mode": "Light"}))
+expect(CLOSER, "Same result as #1", issue(1, CPU), issue(2, CPU))
 old = {k: v for k, v in CPU.items() if k not in ("App number", "Battery saver", "Battery at the end")}
 own = {"labels": ("result",)}
-expect(FINE, "counts as one person", issue(1, old, "ann", **own), issue(2, old | {"One core": "505"}, "ann", **own))
-expect(FINE, "A second person", issue(1, old, "ann", **own), issue(2, old | {"One core": "505"}, "bob", **own))
-expect(CLOSER, "can't tell", issue(1, old, "ann", **own), issue(2, other))  # 0.9.9 without an app number, then the Send button
-expect(FINE, "counts as one person", issue(1, old, "ann", **own), issue(2, GPU, "ann", **own), issue(3, CPU | {"One core": "505"}))  # linked by #2
+expect(FINE, "counts as one", issue(1, old, "ann", **own), issue(2, old | {"One core": "505"}, "ann", **own))
+expect(FINE, "Second person", issue(1, old, "ann", **own), issue(2, old | {"One core": "505"}, "bob", **own))
+expect(CLOSER, "Can't tell", issue(1, old, "ann", **own), issue(2, other))  # 0.9.9 without an app number, then the Send button
+expect(FINE, "counts as one", issue(1, old, "ann", **own), issue(2, GPU, "ann", **own), issue(3, CPU | {"One core": "505"}))  # linked by #2
 
 # Nothing that a stranger writes gets into a comment
 bad = "$(id) @VST007 <img> [x](http://evil) `"
