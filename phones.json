@@ -2,5 +2,32 @@
   "format": 1,
   "cpu_mark": "S25 Ultra, version 2",
   "gpu_mark": "S25 Ultra",
-  "phones": []
+  "phones": [
+    {
+      "name": "Samsung S25", "maker": "samsung", "model": "SM-S931B",
+      "normal": {
+        "one": {"best": 975, "low": 975, "people": 1, "core": 100, "ghz": [4.5, 4.5]},
+        "all": {"best": 946, "low": 946, "people": 1},
+        "gpu": {"best": 953, "low": 953, "people": 1}
+      },
+      "light": {
+        "one": {"best": 824, "low": 824, "people": 1, "core": 79, "ghz": [3.5, 4.5]},
+        "all": {"best": 938, "low": 938, "people": 1}
+      }
+    },
+    {
+      "name": "Samsung A24", "maker": "samsung", "model": "SM-A245F",
+      "light": {
+        "one": {"best": 130, "low": 130, "people": 1, "core": 41, "ghz": [0.9, 2.2]},
+        "all": {"best": 54, "low": 54, "people": 1}
+      }
+    },
+    {
+      "name": "POCO F9 Ultra", "maker": "xiaomi", "model": "26077PC53G",
+      "high": {
+        "one": {"best": 1044, "low": 1044, "people": 1, "core": 98, "ghz": [4.5, 4.6]},
+        "all": {"best": 969, "low": 969, "people": 1}
+      }
+    }
+  ]
 }
