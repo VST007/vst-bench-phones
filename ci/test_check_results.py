@@ -43,7 +43,15 @@ expect(CLOSER, "don't fit together", issue(1, HEAT | {"After 20 minutes": "490, 
 expect(CLOSER, "Power mode not known", issue(1, CPU | {"Power mode": ""}))
 expect(CLOSER, "Battery saver was on", issue(1, CPU | {"Battery saver": "On"}))
 expect(CLOSER, "Started warm", issue(1, CPU | {"Battery at the start": "80%, 33.0 °C"}))
-expect(CLOSER, "at the start", issue(1, CPU | {"Heat warning from phone": "Light"}))
+for rows in (CPU, GPU):  # a warning without a time can come from before or after the test
+    text = expect(FINE, "The phone gave a light heat warning.", issue(1, rows | {"Heat warning from phone": "Light"}))
+    assert "at the start" not in text and "cool start" not in text
+expect(CLOSER, "The phone gave a light heat warning.", issue(1, CPU | {"Heat warning from phone": "Light", "Core speed, one core": "2.1 of 3.6 GHz (59%)"}))
+expect(CLOSER, "The phone gave a severe heat warning.", issue(1, HEAT | {"Heat warning from phone": "Severe"}))
+light = lambda percent: issue(1, CPU | {"Power mode": "Light", "Core speed, one core": f"2.1 of 3.6 GHz ({percent}%)"})
+for percent in (79, 60): assert "Held back" not in expect(FINE, f"{percent}% of its top speed, which fits Light mode", light(percent))
+expect(CLOSER, "Much slower than Light mode explains. Something else held it back too.", light(59))
+assert "%" not in expect(FINE, "Light mode: shown", light(80))
 expect(CLOSER, "Early heat warning, at 1:10", issue(1, HEAT | {"Heat warning from phone": "Light at 1:10"}))
 expect(CLOSER, "only 79%", issue(1, CPU | {"Core speed, one core": "2.8 of 3.6 GHz (79%)"}))
 expect(FINE, "New phone", issue(1, CPU | {"Core speed, one core": "2.9 of 3.6 GHz (80%)"}))

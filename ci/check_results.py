@@ -21,6 +21,7 @@ WARM = 33.0        # °C. The app calls a phone warm from here on (Hood.kt)
 CHILLED = 15.0     # °C. Nobody's phone is this cold in a room
 HARDLY = 3.0       # °C. A heat test normally warms the battery by about 10
 HELD_BACK = 80     # % of the top speed
+LIGHT_EXPLAINS = 60  # % of the top speed. Down to here, Light mode alone explains a slow core (Hood.kt)
 NEAR_TOP = 0.95    # of the best score in the same list
 EARLY = 120        # seconds. A heat warning before that means that the phone started warm
 
@@ -191,10 +192,10 @@ def check(r, everything, community, vst, cpu_version, sent):
         closer.append(f"Battery very cold at the start ({start:.1f} °C).")
     if "Battery at the start" in v and v["Battery at the start"][1]: info.append("Was charging at the start, which warms it.")
     if "Heat warning from phone" in v and v["Heat warning from phone"][0] != "None given":
-        _, minute, second = v["Heat warning from phone"]
-        if minute is None:
+        level, minute, second = v["Heat warning from phone"]
+        if minute is None:  # from before or after the test, the app doesn't say which (heatWarning in Rescore.kt)
             calm = False
-            closer.append("Heat warning already at the start, so the phone was warm inside.")
+            (closer if heat else info).append(f"The phone gave {'an' if level[0] in 'AEIOU' else 'a'} {level.lower()} heat warning.")
         elif not heat or int(minute) * 60 + int(second) < EARLY:
             calm = False
             closer.append(f"Early heat warning, at {int(minute)}:{second}.")
@@ -203,8 +204,10 @@ def check(r, everything, community, vst, cpu_version, sent):
     # 4. Held back
     core = v.get("Core speed, one core", (None,))[0]
     if core and int(core) < HELD_BACK:
-        closer.append(f"Held back: the core reached only {int(core)}% of its top speed. " +
-                      ("Light mode can do that." if r["mode"] == "light" else "It can probably do more."))
+        speed = f"the core reached only {int(core)}% of its top speed."
+        if r["mode"] != "light": closer.append(f"Held back: {speed} It can probably do more.")
+        elif int(core) < LIGHT_EXPLAINS: closer.append(f"Held back: {speed} Much slower than Light mode explains. Something else held it back too.")
+        else: info.append(f"The core reached {int(core)}% of its top speed, which fits Light mode.")
 
     # 5. Heat tests
     if heat:
