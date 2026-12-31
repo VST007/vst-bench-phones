@@ -19,6 +19,19 @@ Want a result removed? Use [Report a problem](https://github.com/VST007/vst-benc
 - Results in Light mode show too, but are never ranked.
 - These phones stay apart from "Tested by VST".
 
+## What the labels mean
+
+A small automatic check looks at every new result first and adds a label. It decides nothing: VST looks at every result personally.
+
+| Label | Meaning |
+|---|---|
+| **looks fine** | Nothing unusual |
+| **look closer** | Something is worth a second look, such as a warm start or a core that was held back. It doesn't mean that the result is wrong |
+| **added** | It's in the app |
+| **not added** | It stays here, but doesn't go into the app |
+
+No "added" or "not added" yet? Then it's still waiting for a decision.
+
 ## For developers: phones.json
 The app reads this list once a day, together with its check for updates. A phone looks like this:
 
