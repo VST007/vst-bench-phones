@@ -20,7 +20,12 @@ body:
     id: note
     attributes:
       label: Anything else?
-      description: Optional. For example, whether the phone had a case or a cooler on.
+      description: Optional. For example, whether the phone had a cooler on.
+  - type: input
+    id: contact
+    attributes:
+      label: Your Telegram or YouTube name, if VST may ask you something. This is public.
+      description: Optional.
   - type: checkboxes
     id: agree
     attributes:

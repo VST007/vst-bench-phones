@@ -3,14 +3,17 @@
 Results that people sent with [VST Bench](https://www.youtube.com/@velianspeakstech), and the list of phones that the app shows under "From the community".
 
 ## Send your result
-1. Open a result in VST Bench and tap **Send my result**.
-2. The app shows everything that is sent. Nothing in it identifies your phone.
-3. Submit the form with a free GitHub account. **Your result and your GitHub name are public.**
+Open a result in VST Bench, tap **Send my result**, look at every line and tap **Send**. No GitHub account needed. **The result is public.**
+
+It goes through a small helper that VST runs on Cloudflare, which posts it here. Such a result shows VST007 as its author, has the label "from the app" and starts with "Sent from the app, not checked yet". You can also send it with your own GitHub account: then your GitHub name is public too.
+
+Want a result removed? Open an issue here or write in the [VST chat on Telegram](https://t.me/VSTchat), with your app number.
 
 ## What gets into the app
 - VST checks every result and decides. Not every phone is added.
-- A score needs at least two people with similar results: at most 5% apart, with the same test and the same power mode.
-- Only finished tests with a known power mode count, and only heat tests of 20 minutes. Pictures don't count.
+- A score from one person shows as "not confirmed yet". It is confirmed when two people get similar results: at most 5% apart, with the same test and the same power mode.
+- Only finished tests with a known power mode count. Heat tests need the full 20 minutes, a phone on a table and no case. Pictures don't count.
+- Results in Light mode show too, but are never ranked.
 - These phones stay apart from "Tested by VST".
 
 ## phones.json
@@ -20,13 +23,16 @@ The app reads this list once a day, together with its check for updates. A phone
 {
   "name": "Example Phone", "maker": "example", "model": "EX-1",
   "normal": {
-    "one": {"best": 815, "low": 800, "people": 2},
+    "one": {"best": 815, "low": 800, "people": 2, "core": 98, "ghz": [4.5, 4.6]},
     "all": {"best": 790, "low": 772, "people": 2},
     "gpu": {"best": 640, "low": 631, "people": 2},
     "cpu_heat": {"peak": 800, "after": 480, "people": 2},
     "gpu_heat": {"peak": 640, "after": 512, "people": 2}
   },
-  "high": {}
+  "high": {},
+  "light": {}
 }
 ```
-`normal` is the normal power mode, `high` the fastest one where a phone has it. Leave out what wasn't tested. The app ignores scores from fewer than two people.
+`normal` is the normal power mode, `high` the fastest one where a phone has it, `light` a slower one. Leave out what wasn't tested. `people`: how many people got about the same. When two results are too far apart, `people` stays 1 and `"sent": 2` says how many there are. `core` (in %) and `ghz` (reached, top) belong to `one`.
+
+Version 0.9.9 ignores scores from fewer than two people and everything in `light`.
