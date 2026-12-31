@@ -28,9 +28,10 @@ A small automatic check looks at every new result first and adds a label. It dec
 | **looks fine** | Nothing unusual |
 | **look closer** | Something is worth a second look, such as a warm start or a core that was held back. It doesn't mean that the result is wrong |
 | **added** | It's in the app |
+| **waiting** | Reviewed, but the app can't show it yet, such as a heat test with a case |
 | **not added** | It stays here, but doesn't go into the app |
 
-No "added" or "not added" yet? Then it's still waiting for a decision.
+None of the last three yet? Then it's new, and VST hasn't reviewed it.
 
 ## For developers: phones.json
 The app reads this list once a day, together with its check for updates. A phone looks like this:
