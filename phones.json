@@ -35,6 +35,10 @@
         "one": {"best": 550, "low": 550, "people": 1, "core": 59, "ghz": [2.2, 3.8]},
         "all": {"best": 865, "low": 865, "people": 1},
         "gpu": {"best": 728, "low": 728, "people": 1}
+      },
+      "high": {
+        "one": {"best": 704, "low": 704, "people": 1, "core": 75, "ghz": [2.8, 3.8]},
+        "all": {"best": 804, "low": 804, "people": 1}
       }
     }
   ]
