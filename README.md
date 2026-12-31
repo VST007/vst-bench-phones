@@ -25,11 +25,11 @@ A small automatic check looks at every new result first and adds a label. It dec
 
 | Label | Meaning |
 |---|---|
-| **looks fine** | Nothing unusual |
-| **look closer** | Something is worth a second look, such as a warm start or a core that was held back. It doesn't mean that the result is wrong |
-| **added** | It's in the app |
-| **waiting** | Reviewed, but the app can't show it yet, such as a heat test with a case |
-| **not added** | It stays here, but doesn't go into the app |
+| 🟢&nbsp;**looks&nbsp;fine** | Nothing unusual |
+| 🟡&nbsp;**look&nbsp;closer** | Something is worth a second look, such as a warm start or a core that was held back. It doesn't mean that the result is wrong |
+| 🔵&nbsp;**added** | It's in the app |
+| 🟣&nbsp;**waiting** | Reviewed, but the app can't show it yet, such as a heat test with a case |
+| ⚪&nbsp;**not&nbsp;added** | It stays here, but doesn't go into the app |
 
 None of the last three yet? Then it's new, and VST hasn't reviewed it.
 
