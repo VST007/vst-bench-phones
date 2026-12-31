@@ -1,13 +1,16 @@
 # VST Bench phones
 
-Results that people sent with [VST Bench](https://www.youtube.com/@velianspeakstech), and the list of phones that the app shows under "From the community".
+Phone results sent by users of [VST Bench](https://github.com/VST007/vst-bench), a free Android benchmark, and the list of phones the app shows under "From the community".
+
+**Want your phone here?** [Download the app](https://github.com/VST007/vst-bench/releases/latest), run a test and send your result.
 
 ## Send your result
+
 Open a result in VST Bench, tap **Send my result**, look at every line and tap **Send**. No GitHub account needed. **The result is public.**
 
-It goes through a small helper that VST runs on Cloudflare, which posts it here. Such a result shows VST007 as its author, has the label "from the app" and starts with "Sent from the app, not checked yet". You can also send it with your own GitHub account: then your GitHub name is public too.
+It's posted here by a small helper that VST runs on Cloudflare, so it shows VST007 as the author and has the label "from the app". You can also send it with your own GitHub account: then your GitHub name is public too. [What is sent and how](https://github.com/VST007/vst-bench/blob/main/PRIVACY.md#when-you-send-a-result).
 
-Want a result removed? Open an issue here or write in the [VST chat on Telegram](https://t.me/VSTchat), with your app number.
+Want a result removed? Use [Report a problem](https://github.com/VST007/vst-bench-phones/issues/new?template=problem.yml) or write in the [VST chat on Telegram](https://t.me/VSTchat), with your app number.
 
 ## What gets into the app
 - VST checks every result and decides. Not every phone is added.
@@ -16,7 +19,7 @@ Want a result removed? Open an issue here or write in the [VST chat on Telegram]
 - Results in Light mode show too, but are never ranked.
 - These phones stay apart from "Tested by VST".
 
-## phones.json
+## For developers: phones.json
 The app reads this list once a day, together with its check for updates. A phone looks like this:
 
 ```json
