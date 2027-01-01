@@ -8,7 +8,9 @@
       "normal": {
         "one": {"best": 975, "low": 975, "people": 1, "core": 100, "ghz": [4.5, 4.5]},
         "all": {"best": 946, "low": 946, "people": 1},
-        "gpu": {"best": 953, "low": 953, "people": 1}
+        "gpu": {"best": 953, "low": 953, "people": 1},
+        "cpu_heat": {"peak": 934, "after": 638, "people": 1},
+        "gpu_heat": {"peak": 946, "after": 639, "people": 1}
       },
       "light": {
         "one": {"best": 824, "low": 824, "people": 1, "core": 79, "ghz": [3.5, 4.5]},
